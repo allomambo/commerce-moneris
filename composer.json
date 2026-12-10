@@ -24,7 +24,7 @@
   },
   "require": {
     "php": "^8.2",
-    "craftcms/cms": "^5.11.5",
+    "craftcms/cms": "^5.12.6",
     "craftcms/commerce": "^5.7.5",
     "allomambo/moneris-gateway-api-php": "dev-main"
   },
