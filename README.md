@@ -5,8 +5,8 @@ A Craft CMS plugin that provides a Moneris payment gateway for Craft Commerce, u
 ## Requirements
 
 - PHP 8.2 or later
-- Craft CMS 5.11.5 or later
-- Craft Commerce 5.7.5 or later
+- Craft CMS 5.12.8 or later
+- Craft Commerce 5.7.11 or later
 
 ## Installation
 
