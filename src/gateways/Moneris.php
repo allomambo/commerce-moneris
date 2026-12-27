@@ -115,6 +115,14 @@ class Moneris extends Gateway
 
         $params = array_merge($defaults, $params);
 
+        // Never redisplay PAN/CVD if Commerce re-renders from the submitted form model.
+        if (($params['paymentForm'] ?? null) instanceof \allomambo\CommerceMoneris\models\MonerisPaymentForm) {
+            $paymentForm = clone $params['paymentForm'];
+            $paymentForm->number = '';
+            $paymentForm->cvd = '';
+            $params['paymentForm'] = $paymentForm;
+        }
+
         $view = Craft::$app->getView();
         $oldMode = $view->getTemplateMode();
         $view->setTemplateMode(View::TEMPLATE_MODE_CP);

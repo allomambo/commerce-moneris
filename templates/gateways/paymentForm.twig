@@ -4,7 +4,7 @@
 	{{ forms.textField({
         label: "Card Number"|t('moneris-gateway'),
         name: 'paymentForm[number]',
-        value: paymentForm.number ?? '',
+        value: '',
         placeholder: '1234567890123456',
         required: true,
         autocomplete: 'cc-number',
@@ -25,7 +25,7 @@
 		{{ forms.textField({
             label: "CVD"|t('moneris-gateway'),
             name: 'paymentForm[cvd]',
-            value: paymentForm.cvd ?? '',
+            value: '',
             placeholder: '123',
             required: true,
             autocomplete: 'cc-csc',
