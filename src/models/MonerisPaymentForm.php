@@ -26,6 +26,11 @@ class MonerisPaymentForm extends BasePaymentForm
     public ?string $cvd = null;
 
     /**
+     * @var bool Whether CVD is required for this payment.
+     */
+    public bool $requireCvd = false;
+
+    /**
      * @inheritdoc
      */
     public function rules(): array
@@ -37,6 +42,7 @@ class MonerisPaymentForm extends BasePaymentForm
         $rules[] = [['cvd'], 'string', 'length' => [3, 4]];
         $rules[] = [['number'], 'match', 'pattern' => '/^\d+$/', 'message' => 'Card number must contain only digits'];
         $rules[] = [['expiry'], 'match', 'pattern' => '/^\d{4}$/', 'message' => 'Expiry must be in MMYY format'];
+        $rules[] = [['cvd'], 'required', 'when' => fn(self $model) => $model->requireCvd];
         $rules[] = [['cvd'], 'match', 'pattern' => '/^\d+$/', 'message' => 'CVD must contain only digits', 'skipOnEmpty' => true];
 
         return $rules;

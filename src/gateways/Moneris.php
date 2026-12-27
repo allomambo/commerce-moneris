@@ -130,7 +130,10 @@ class Moneris extends Gateway
      */
     public function getPaymentFormModel(): BasePaymentForm
     {
-        return new \allomambo\CommerceMoneris\models\MonerisPaymentForm();
+        $form = new \allomambo\CommerceMoneris\models\MonerisPaymentForm();
+        $form->requireCvd = $this->enableCvd;
+
+        return $form;
     }
 
     /**
@@ -440,14 +443,18 @@ class Moneris extends Gateway
 
         // Add CVD if enabled - use mpgCvdInfo to explicitly request CVD checking
         if ($this->enableCvd) {
-            $cvdValue = !empty($form->cvd) ? $form->cvd : '';
+            if ($form->cvd === null || $form->cvd === '') {
+                throw new \InvalidArgumentException('CVD is required.');
+            }
+
+            $cvdValue = $form->cvd;
 
             // CVD Indicator values:
             // 0 = CVD value not provided
             // 1 = CVD value provided
             // 2 = CVD value illegible
             // 9 = Cardholder states CVD not available
-            $cvdIndicator = !empty($form->cvd) ? '1' : '0';
+            $cvdIndicator = '1';
 
             // Create CVD info object to explicitly request CVD checking
             $cvdTemplate = [
